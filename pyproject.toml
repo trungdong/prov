@@ -42,7 +42,7 @@ rdf = [
     "rdflib>=6.0.0,<8",
 ]
 xml = [
-    "lxml>=6.1.3",
+    "lxml>=4.9.3",
 ]
 plot = [
     "matplotlib>=3.6",

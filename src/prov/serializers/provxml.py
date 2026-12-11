@@ -43,7 +43,7 @@ XML_XSD_URI = "http://www.w3.org/2001/XMLSchema"
 # switched off explicitly rather than left to whatever lxml's own default
 # parser happens to do. This matters for three distinct reasons, not just
 # one: lxml's own default for `resolve_entities` only became safe ('internal')
-# in lxml 5.0 -- this package's floor (`lxml>=3.3.5`) still admits older
+# in lxml 5.0 -- the `xml` extra's floor (docs/dependencies.md) still admits older
 # releases that default to `True` (full external entity resolution); even on
 # a safe lxml release, any other library sharing the process can repoint the
 # *global* default parser via `etree.set_default_parser(...)`, which is what

@@ -2042,7 +2042,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "lxml", marker = "extra == 'xml'", specifier = ">=6.1.3" },
+    { name = "lxml", marker = "extra == 'xml'", specifier = ">=4.9.3" },
     { name = "matplotlib", marker = "extra == 'plot'", specifier = ">=3.6" },
     { name = "networkx", specifier = ">=2.0" },
     { name = "pydot", specifier = ">=1.2.0" },

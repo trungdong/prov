@@ -1,5 +1,10 @@
 # History
 
+## Unreleased
+
+- The `xml` extra accepts lxml 4.9.3 or later, where 2.5.4 required lxml
+  6.1.3 or later (#862).
+
 ## 2.5.4 (2026-11-08)
 
 - Security: the PROV-O reader raises `ProvException` for a relation that

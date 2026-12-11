@@ -668,8 +668,8 @@ def test_escape_unescape_ncname_localpart_is_inverse(local):
 #   from `True` to `'internal'` (no external file/URL access), so pre-fix
 #   the SYSTEM entity is left undefined and lxml raises XMLSyntaxError
 #   before any file is touched -- but that safety is an accident of the
-#   installed lxml version, not anything provxml.py configures: `lxml
-#   >=3.3.5` (this package's floor) still admits lxml < 5.0, where the
+#   installed lxml version, not anything provxml.py configures: the `xml`
+#   extra's floor (docs/dependencies.md) still admits lxml < 5.0, where the
 #   default was `True` and this exact payload leaks the file's contents.
 #   Post-fix, the explicit `resolve_entities=False` used by `_XML_PARSER`
 #   changes the observable behaviour again: rather than raising, the
