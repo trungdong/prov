@@ -48,6 +48,9 @@ updates:
   - package-ecosystem: "uv"
     directory: "/"
     target-branch: "2.x"
+    # Update uv.lock only. A higher floor in pyproject.toml would ship in the
+    # next 2.x release and block users held to an older dependency.
+    versioning-strategy: "lockfile-only"
     schedule:
       interval: "weekly"
     groups:
