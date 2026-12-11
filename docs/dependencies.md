@@ -51,8 +51,9 @@ Install with `prov[extra]`; omitting them makes the corresponding serializer/mod
   (round-trips stay equivalent — `QualifiedName` equality is by IRI) and
   `ConjunctiveGraph` deprecation warnings appear; the `Dataset` migration is deferred
   to 3.0 (its defaults, e.g. `default_union`, are not behaviour-neutral for 2.x).
-- **`xml` → `lxml>=3.3.5`** — backs `prov.serializers.provxml` (PROV-XML). Floor predates
-  this project's adoption; no known upper-bound issue.
+- **`xml` → `lxml>=4.6.3`** — backs `prov.serializers.provxml` (PROV-XML). Floor: `4.6.3`
+  is the oldest release with a wheel for Python 3.10, the lowest Python this line supports,
+  and the suite passes with it. No known upper-bound issue.
 - **`plot` → `matplotlib>=3.6`** — backs the interactive-display path of
   `ProvBundle.plot()`/`ProvDocument.plot()` in `src/prov/model.py` (lazily imported
   alongside `pydot` so the base install stays light). Floor `3.6` is a defensive modern
