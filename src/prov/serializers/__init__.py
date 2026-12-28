@@ -2,7 +2,7 @@ from __future__ import annotations  # needed for | type annotations in Python < 
 
 import io
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, TypeGuard
 
 from prov import Error
 
@@ -15,7 +15,7 @@ __email__ = "trungdong@donggiang.com"
 __all__ = ["Registry", "Serializer", "get"]
 
 
-def _is_text_stream(stream: io.IOBase) -> bool:
+def _is_text_stream(stream: io.IOBase) -> TypeGuard[io.TextIOBase]:
     """Return whether ``stream`` accepts/produces ``str`` rather than bytes.
 
     ``isinstance(stream, io.TextIOBase)`` alone misses file-like wrappers
