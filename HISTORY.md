@@ -6,6 +6,7 @@
 
 - `ProvDocument.unified()` takes time in proportion to the number of statements when many
   of them share one identifier, where 3.3.1 took quadratic time; its result is unchanged
+  ([#872](https://github.com/trungdong/prov/pull/872))
 
 ## 3.3.1 (2026-11-24)
 
