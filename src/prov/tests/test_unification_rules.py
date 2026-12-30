@@ -26,6 +26,7 @@ from prov.model import (
     ProvEntity,
     ProvException,
     ProvMembership,
+    ProvRecord,
     ProvUnificationError,
 )
 from prov.tests.conftest import ex_document
@@ -210,6 +211,38 @@ def test_the_first_of_equal_records_keeps_its_position() -> None:
     )
     records = document.unified().get_records()
     assert [str(r.identifier) for r in records] == ["None", "ex:e", "ex:u"]
+
+
+def test_a_record_asserted_many_times_is_not_hashed_once_per_statement(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Hashing a record rebuilds all its attributes, so a hash per statement made
+    # unified() quadratic in the statements that share one identifier.
+    statements = 50
+    document = ex_document()
+    document.activity("ex:a")
+    for i in range(statements):
+        document.entity("ex:e", {f"ex:k{i % 5}": i})
+        document.used("ex:a", "ex:e")
+    expected = ex_document()
+    expected.activity("ex:a")
+    expected.entity("ex:e", [(f"ex:k{i % 5}", i) for i in range(statements)])
+    expected.used("ex:a", "ex:e")
+
+    hashed: list[ProvRecord] = []
+    original_hash = ProvRecord.__hash__
+
+    def counting_hash(record: ProvRecord) -> int:
+        hashed.append(record)
+        return original_hash(record)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(ProvRecord, "__hash__", counting_hash)
+        records = document.unified().get_records()
+
+    # Record equality compares every attribute; list equality adds the order.
+    assert records == expected.get_records()
+    assert 1 <= sum(isinstance(record, ProvEntity) for record in hashed) < 5
 
 
 def test_records_sharing_an_identifier_with_a_keyless_relation_still_merge() -> None:
