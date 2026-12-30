@@ -1,5 +1,12 @@
 # History
 
+## 3.4.0 (unreleased)
+
+### Fixes
+
+- `ProvDocument.unified()` takes time in proportion to the number of statements when many
+  of them share one identifier, where 3.3.1 took quadratic time; its result is unchanged
+
 ## 3.3.1 (2026-11-24)
 
 3.3.1 is a point release that fixes bugs in the readers, the writers and `prov-convert`,

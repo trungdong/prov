@@ -845,8 +845,11 @@ class ProvBundle:
             if merged_records
             else self._records
         )
-        # dict.fromkeys keeps the first of equal records, by == and hash.
-        return list(dict.fromkeys(records))
+        # A merged record stands once for each statement it came from, and a
+        # record's hash rebuilds all its attributes, so repeats of one object
+        # go by id() first. dict.fromkeys then keeps the first of equal records.
+        distinct = {id(record): record for record in records}
+        return list(dict.fromkeys(distinct.values()))
 
     def unified(self) -> ProvBundle:
         """Return a new bundle with records sharing an identifier merged.
