@@ -1,6 +1,7 @@
 # Contributing
 
-The most useful contribution to `prov` is a clear issue. Only collaborators can open pull
+The most useful contribution to `prov` is a clear
+[issue](https://github.com/trungdong/prov/issues). Only collaborators can open pull
 requests, and the maintainer makes the change for each issue they accept. Everyone who
 takes part follows the [Code of Conduct](https://github.com/trungdong/prov/blob/main/CODE_OF_CONDUCT.md).
 
@@ -8,9 +9,9 @@ takes part follows the [Code of Conduct](https://github.com/trungdong/prov/blob/
 
 ### Report bugs
 
-Report bugs at <https://github.com/trungdong/prov/issues>. Include the smallest script or
-document that reproduces the problem, your operating system, your Python and `prov`
-versions, and any details about your local setup that might help.
+File an issue with the smallest script or document that reproduces the problem. Include
+your operating system, your Python and `prov` versions, and any details about your local
+setup that might help.
 
 Report a security vulnerability privately, as the
 [security policy](https://github.com/trungdong/prov/blob/main/SECURITY.md) describes, and
@@ -22,9 +23,9 @@ File an issue that names the page or docstring and says what is missing, unclear
 
 ### Propose a feature
 
-File an issue at <https://github.com/trungdong/prov/issues>. Explain what you are trying to
-do and how the feature would work, and keep the scope as narrow as possible, so that it is
-easier to implement. This is a volunteer-driven project.
+File an issue that explains what you are trying to do and how the feature would work. Keep
+the scope as narrow as possible, so that it is easier to implement. This is a
+volunteer-driven project.
 
 ## Set up for development
 
