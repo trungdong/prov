@@ -1,42 +1,41 @@
 # Contributing
 
-Contributions are welcome. Every little bit helps, and credit is always given. Everyone who
+The most useful contribution to `prov` is a clear
+[issue](https://github.com/trungdong/prov/issues). Only collaborators can open pull
+requests, and the maintainer makes the change for each issue they accept. Everyone who
 takes part follows the [Code of Conduct](https://github.com/trungdong/prov/blob/main/CODE_OF_CONDUCT.md).
 
 ## Ways to contribute
 
 ### Report bugs
 
-Report bugs at <https://github.com/trungdong/prov/issues>. Include your operating system
-and version, any details about your local setup that might help, and the steps to
-reproduce the bug.
+File an issue with the smallest script or document that reproduces the problem. Include
+your operating system, your Python and `prov` versions, and any details about your local
+setup that might help.
 
-### Fix bugs or implement features
+Report a security vulnerability privately, as the
+[security policy](https://github.com/trungdong/prov/blob/main/SECURITY.md) describes, and
+never as a public issue.
 
-Look through the [issues](https://github.com/trungdong/prov/issues). Anything tagged
-"bug" or "enhancement" is open to whoever wants to work on it.
+### Report a gap in the documentation
 
-### Write documentation
-
-More documentation is always useful, whether in the official docs, in docstrings, or as
-blog posts and articles elsewhere.
+File an issue that names the page or docstring and says what is missing, unclear or wrong.
 
 ### Propose a feature
 
-File an issue at <https://github.com/trungdong/prov/issues>. Explain how the feature would
-work and keep the scope as narrow as possible, so that it is easier to implement. This is
-a volunteer-driven project.
+File an issue that explains what you are trying to do and how the feature would work. Keep
+the scope as narrow as possible, so that it is easier to implement. This is a
+volunteer-driven project.
 
 ## Set up for development
 
-1. Fork the `prov` repository on GitHub.
-2. Clone your fork:
+1. Clone the repository:
 
    ```bash
-   git clone git@github.com:your_name_here/prov.git
+   git clone https://github.com/trungdong/prov.git
    ```
 
-3. Create the development environment with [uv](https://docs.astral.sh/uv/), which
+2. Create the development environment with [uv](https://docs.astral.sh/uv/), which
    manages the project virtualenv for you:
 
    ```bash
@@ -49,7 +48,7 @@ a volunteer-driven project.
    [docs/dependencies.md](https://github.com/trungdong/prov/blob/main/docs/dependencies.md)
    explains what each dependency is for.
 
-4. Install [pre-commit](https://pre-commit.com/) as a uv tool:
+3. Install [pre-commit](https://pre-commit.com/) as a uv tool:
 
    ```bash
    uv tool install pre-commit
@@ -59,7 +58,7 @@ a volunteer-driven project.
    A hook that ran pre-commit from the virtualenv would break whenever the virtualenv
    changes interpreter.
 
-5. Install the hooks:
+4. Install the hooks:
 
    ```bash
    pre-commit install
@@ -67,25 +66,6 @@ a volunteer-driven project.
 
    The hooks run ruff (lint and format) and hygiene checks (trailing whitespace,
    end-of-file newlines, YAML and TOML validation) on every commit.
-
-6. Create a branch:
-
-   ```bash
-   git checkout -b name-of-your-bugfix-or-feature
-   ```
-
-7. Make your changes, then run the checks in "Checks every pull request must pass"
-   below.
-
-8. Commit and push your branch:
-
-   ```bash
-   git add .
-   git commit -m "Your detailed description of your changes."
-   git push origin name-of-your-bugfix-or-feature
-   ```
-
-9. Open a pull request on GitHub.
 
 ## Checks every pull request must pass
 
