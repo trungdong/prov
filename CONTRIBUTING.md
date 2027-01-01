@@ -9,8 +9,12 @@ takes part follows the [Code of Conduct](https://github.com/trungdong/prov/blob/
 ### Report bugs
 
 Report bugs at <https://github.com/trungdong/prov/issues>. Include the smallest script or
-document that reproduces the problem, your operating system and `prov` version, and any
-details about your local setup that might help.
+document that reproduces the problem, your operating system, your Python and `prov`
+versions, and any details about your local setup that might help.
+
+Report a security vulnerability privately, as the
+[security policy](https://github.com/trungdong/prov/blob/main/SECURITY.md) describes, and
+never as a public issue.
 
 ### Report a gap in the documentation
 
